@@ -1,0 +1,14 @@
+CREATE TABLE websites (
+  id INTEGER PRIMARY KEY,
+  owner_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  domain TEXT NOT NULL UNIQUE,
+  status TEXT NOT NULL DEFAULT 'stopped',
+  created_at INTEGER NOT NULL DEFAULT (unixepoch())
+);
+CREATE TABLE releases (
+  id INTEGER PRIMARY KEY,
+  website_id INTEGER NOT NULL REFERENCES websites(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL DEFAULT (unixepoch()),
+  is_live INTEGER NOT NULL DEFAULT 0
+);
